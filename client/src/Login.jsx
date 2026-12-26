@@ -1,78 +1,150 @@
+import React, { useState } from 'react';
+import './Login.css';
 
-import { useState } from 'react';
+function Login({ onClose, onLogin }) {
 
-function Login({ onClose }) {
-  const [mode, setMode] = useState('Login');
+  const [isSignup, setIsSignup] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    alert('Authentication backend is not connected yet.');
+    setMessage('');
+    setLoading(true);
+
+    try {
+      const endpoint = isSignup ? 'signup' : 'login';
+
+      const response = await fetch(
+        `http://127.0.0.1:4000/api/auth/${endpoint}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            password
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.success) {
+        if (isSignup) {
+          setIsSignup(false);
+          setMessage('Account created! Please login.');
+          setPassword('');
+        } else {
+          sessionStorage.setItem('token', data.token);
+          sessionStorage.setItem(
+            'user',
+            JSON.stringify(data.user)
+          );
+
+          if (onLogin) {
+            onLogin(data.user);
+          }
+
+          onClose();
+        }
+      } else {
+        setMessage(data.message);
+      }
+
+    } catch (error) {
+      setMessage('Cannot connect to server.');
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <div className="login-overlay">
-
-      <form className="login-form" onSubmit={handleSubmit}>
+      <div className="login-box">
 
         <button
-          type="button"
           className="close-btn"
           onClick={onClose}
         >
-          X
+          ×
         </button>
 
-        <h2>{mode}</h2>
+        <h2>{isSignup ? 'Sign Up' : 'Login'}</h2>
 
         <p>
-          {mode === 'Login'
-            ? 'Welcome back! Please sign in.'
-            : 'Create your Imagify account.'}
+          {isSignup
+            ? 'Create your Imagify account'
+            : 'Welcome back! Please login'}
         </p>
 
-        {mode === 'Signup' && (
+        <form onSubmit={handleSubmit}>
+
+          {isSignup && (
+            <input
+              type="text"
+              placeholder="Full Name"
+              value={name}
+              onChange={e => setName(e.target.value)}
+              required
+            />
+          )}
+
           <input
-            type="text"
-            placeholder="Full Name"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
             required
           />
-        )}
 
-        <input
-          type="email"
-          placeholder="Email Address"
-          required
-        />
-
-        <input
-          type="password"
-          placeholder="Password"
-          minLength={6}
-          required
-        />
-
-        <button type="submit" className="login-submit">
-          {mode === 'Login' ? 'Login' : 'Create Account'}
-        </button>
-
-        <p>
-          {mode === 'Login'
-            ? "Don't have an account? "
-            : 'Already have an account? '}
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            required
+          />
 
           <button
-            type="button"
-            className="switch-mode"
-            onClick={() =>
-              setMode(mode === 'Login' ? 'Signup' : 'Login')
-            }
+            type="submit"
+            className="login-btn"
+            disabled={loading}
           >
-            {mode === 'Login' ? 'Sign up' : 'Login'}
+            {loading
+              ? 'Please wait...'
+              : isSignup ? 'Create Account' : 'Login'}
           </button>
+
+        </form>
+
+        {message && <p>{message}</p>}
+
+        <p>
+          {isSignup
+            ? 'Already have an account? '
+            : "Don't have an account? "}
+
+          <span
+            style={{
+              color: 'blue',
+              cursor: 'pointer'
+            }}
+            onClick={() => {
+              setIsSignup(!isSignup);
+              setMessage('');
+            }}
+          >
+            {isSignup ? 'Login' : 'Sign Up'}
+          </span>
         </p>
 
-      </form>
-
+      </div>
     </div>
   );
 }

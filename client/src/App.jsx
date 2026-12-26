@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Login from './Login.jsx';
 import Generator from './Generator.jsx';
@@ -6,8 +5,17 @@ import Pricing from './Pricing.jsx';
 import './App.css';
 
 function App() {
+
   const [showLogin, setShowLogin] = useState(false);
   const [page, setPage] = useState('home');
+
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem('user'));
+    } catch {
+      return null;
+    }
+  });
 
   const images = [
     'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=400',
@@ -34,6 +42,11 @@ function App() {
   ];
 
   function openGenerator() {
+    if (!user) {
+      setShowLogin(true);
+      return;
+    }
+
     setPage('generator');
     window.scrollTo(0, 0);
   }
@@ -48,6 +61,18 @@ function App() {
     window.scrollTo(0, 0);
   }
 
+  function handleLogin(userData) {
+    setUser(userData);
+    setShowLogin(false);
+  }
+
+  function handleLogout() {
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('user');
+    setUser(null);
+    goHome();
+  }
+
   if (page === 'generator') {
     return <Generator onBack={goHome} />;
   }
@@ -60,7 +85,10 @@ function App() {
     <div className="app">
 
       {showLogin && (
-        <Login onClose={() => setShowLogin(false)} />
+        <Login
+          onClose={() => setShowLogin(false)}
+          onLogin={handleLogin}
+        />
       )}
 
       <nav className="navbar">
@@ -71,7 +99,7 @@ function App() {
 
           <a
             href="#pricing"
-            onClick={(e) => {
+            onClick={e => {
               e.preventDefault();
               openPricing();
             }}
@@ -79,9 +107,21 @@ function App() {
             Pricing
           </a>
 
-          <button onClick={() => setShowLogin(true)}>
-            Login
-          </button>
+          {user ? (
+            <>
+              <span>✨ Credits: {user.credits}</span>
+
+              <span>Hello, {user.name}</span>
+
+              <button onClick={handleLogout}>
+                Logout
+              </button>
+            </>
+          ) : (
+            <button onClick={() => setShowLogin(true)}>
+              Login
+            </button>
+          )}
 
         </div>
 
@@ -100,8 +140,7 @@ function App() {
 
         <p>
           Unleash your creativity with AI.
-          Turn your imagination into visual art
-          in seconds.
+          Turn your imagination into visual art in seconds.
         </p>
 
         <button onClick={openGenerator}>
@@ -109,7 +148,6 @@ function App() {
         </button>
 
         <div className="sample-images">
-
           {[...images, ...images].map((image, index) => (
             <img
               key={index}
@@ -117,7 +155,6 @@ function App() {
               alt="Sample artwork"
             />
           ))}
-
         </div>
 
         <small>Sample images for Imagify</small>
@@ -127,12 +164,12 @@ function App() {
       <section className="steps-section">
 
         <h2>How it works</h2>
+
         <p>Transform Words Into Stunning Images</p>
 
         <div className="steps">
 
           {steps.map((step, index) => (
-
             <div className="step-card" key={index}>
 
               <div className="step-icon">
@@ -145,7 +182,6 @@ function App() {
               </div>
 
             </div>
-
           ))}
 
         </div>
@@ -155,6 +191,7 @@ function App() {
       <section className="description">
 
         <h2>Create AI Images</h2>
+
         <p>Turn your imagination into visuals</p>
 
         <div className="description-content">
@@ -167,7 +204,8 @@ function App() {
           <div>
 
             <h2>
-              Introducing the AI-Powered Text to Image Generator
+              Introducing the AI-Powered
+              Text to Image Generator
             </h2>
 
             <p>
@@ -189,12 +227,13 @@ function App() {
       <section className="testimonials">
 
         <h2>Customer testimonials</h2>
+
         <p>Example customer feedback</p>
 
         <div className="testimonial-grid">
 
-          {['Donald Jackman', 'Richard Nelson', 'Sarah Smith'].map(
-            (name, index) => (
+          {['Donald Jackman', 'Richard Nelson', 'Sarah Smith']
+            .map((name, index) => (
 
               <div className="testimonial-card" key={index}>
 
@@ -213,8 +252,7 @@ function App() {
 
               </div>
 
-            )
-          )}
+            ))}
 
         </div>
 
@@ -234,9 +272,7 @@ function App() {
 
         <strong>📷 imagify</strong>
 
-        <p>
-          Copyright © 2026 Imagify. All rights reserved.
-        </p>
+        <p>Copyright © 2026 Imagify. All rights reserved.</p>
 
       </footer>
 

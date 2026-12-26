@@ -3,6 +3,8 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 require('dotenv').config();
 
+const authRoutes = require('./routes/auth');
+
 const app = express();
 
 app.use(cors({
@@ -15,6 +17,8 @@ app.get('/', (req, res) => {
   res.send('Imagify Backend is Running Successfully!');
 });
 
+app.use('/api/auth', authRoutes);
+
 const PORT = process.env.PORT || 4000;
 
 mongoose.connect(process.env.MONGODB_URI, {
@@ -25,6 +29,7 @@ mongoose.connect(process.env.MONGODB_URI, {
 
   app.listen(PORT, () => {
     console.log(`Imagify Server running on port ${PORT}`);
+    console.log('Authentication APIs are ready!');
   });
 })
 .catch((error) => {
