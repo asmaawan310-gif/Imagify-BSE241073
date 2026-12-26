@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Login from './Login.jsx';
 import Generator from './Generator.jsx';
+import Pricing from './Pricing.jsx';
 import './App.css';
 
 function App() {
@@ -37,6 +38,11 @@ function App() {
     window.scrollTo(0, 0);
   }
 
+  function openPricing() {
+    setPage('pricing');
+    window.scrollTo(0, 0);
+  }
+
   function goHome() {
     setPage('home');
     window.scrollTo(0, 0);
@@ -44,6 +50,10 @@ function App() {
 
   if (page === 'generator') {
     return <Generator onBack={goHome} />;
+  }
+
+  if (page === 'pricing') {
+    return <Pricing onBack={goHome} />;
   }
 
   return (
@@ -59,7 +69,15 @@ function App() {
 
         <div className="nav-links">
 
-          <a href="#pricing">Pricing</a>
+          <a
+            href="#pricing"
+            onClick={(e) => {
+              e.preventDefault();
+              openPricing();
+            }}
+          >
+            Pricing
+          </a>
 
           <button onClick={() => setShowLogin(true)}>
             Login
