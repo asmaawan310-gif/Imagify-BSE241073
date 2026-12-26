@@ -1,4 +1,6 @@
 
+/* Homepage Styling */
+
 .app {
   min-height: 100vh;
   background: linear-gradient(#eafaf5, #ffffff);
@@ -97,6 +99,8 @@ small {
   color: #666;
 }
 
+/* How It Works Section */
+
 .steps-section,
 .description,
 .testimonials,
@@ -140,6 +144,8 @@ section p {
   border-radius: 10px;
 }
 
+/* Create AI Images Section */
+
 .description-content {
   display: flex;
   align-items: center;
@@ -159,6 +165,8 @@ section p {
 .description-content p {
   margin-top: 20px;
 }
+
+/* Testimonials Section */
 
 .testimonial-grid {
   display: flex;
@@ -191,6 +199,8 @@ section p {
   margin-top: 20px;
 }
 
+/* Footer Styling */
+
 footer {
   display: flex;
   justify-content: space-between;
@@ -205,6 +215,85 @@ footer p {
   color: #777;
   font-size: 13px;
 }
+
+/* Login and Signup Styling */
+
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000066;
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.login-form {
+  position: relative;
+  background: white;
+  width: 380px;
+  max-width: 100%;
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px #00000022;
+}
+
+.login-form h2 {
+  margin-bottom: 10px;
+}
+
+.login-form p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+.login-form input:focus {
+  border-color: #2563eb;
+}
+
+.login-submit {
+  width: 100%;
+  background: #2563eb;
+  margin-bottom: 20px;
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  background: transparent;
+  color: #777;
+  font-size: 25px;
+  padding: 5px;
+}
+
+.switch-mode {
+  background: transparent;
+  color: #2563eb;
+  padding: 0;
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.switch-mode:hover,
+.close-btn:hover {
+  background: transparent;
+}
+
+/* Responsive Design */
 
 @media (max-width: 768px) {
   .description-content {

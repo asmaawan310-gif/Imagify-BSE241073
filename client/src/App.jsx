@@ -1,8 +1,11 @@
 
-import React from 'react';
+import React, { useState } from 'react';
+import Login from './Login.jsx';
 import './App.css';
 
 function App() {
+  const [showLogin, setShowLogin] = useState(false);
+
   const images = [
     'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=400',
     'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400',
@@ -30,11 +33,19 @@ function App() {
   return (
     <div className="app">
 
+      {showLogin && (
+        <Login onClose={() => setShowLogin(false)} />
+      )}
+
       <nav className="navbar">
         <div className="logo">📷 imagify</div>
+
         <div className="nav-links">
           <a href="#pricing">Pricing</a>
-          <button>Login</button>
+
+          <button onClick={() => setShowLogin(true)}>
+            Login
+          </button>
         </div>
       </nav>
 
@@ -73,6 +84,7 @@ function App() {
           {steps.map((step, index) => (
             <div className="step-card" key={index}>
               <div className="step-icon">{step.icon}</div>
+
               <div>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
@@ -90,7 +102,9 @@ function App() {
           <img src={images[0]} alt="Landscape example" />
 
           <div>
-            <h2>Introducing the AI-Powered Text to Image Generator</h2>
+            <h2>
+              Introducing the AI-Powered Text to Image Generator
+            </h2>
 
             <p>
               Imagify helps users transform their ideas
@@ -114,9 +128,13 @@ function App() {
             (name, index) => (
               <div className="testimonial-card" key={index}>
                 <div className="avatar">👤</div>
+
                 <h3>{name}</h3>
+
                 <p>Creative Designer</p>
+
                 <div className="stars">★★★★★</div>
+
                 <p>
                   Imagify makes creating beautiful
                   images simple and easy.
