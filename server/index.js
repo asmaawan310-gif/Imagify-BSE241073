@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
 require('dotenv').config();
 
 const app = express();
@@ -16,6 +17,16 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 4000;
 
-app.listen(PORT, () => {
-  console.log(`Imagify Server running on port ${PORT}`);
+mongoose.connect(process.env.MONGODB_URI, {
+  dbName: 'imagify'
+})
+.then(() => {
+  console.log('MongoDB Connected Successfully!');
+
+  app.listen(PORT, () => {
+    console.log(`Imagify Server running on port ${PORT}`);
+  });
+})
+.catch((error) => {
+  console.log('MongoDB Connection Failed:', error.message);
 });
