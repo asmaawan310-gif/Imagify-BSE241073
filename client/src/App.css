@@ -1,9 +1,8 @@
 
 .app {
   min-height: 100vh;
-  background: linear-gradient(
-    #eafaf5, #ffffff
-  );
+  background: linear-gradient(#eafaf5, #ffffff);
+  color: #171717;
 }
 
 .navbar {
@@ -39,14 +38,18 @@ button {
   font-size: 15px;
 }
 
+button:hover {
+  background: #444;
+}
+
 .hero {
   text-align: center;
-  padding: 100px 20px;
+  padding: 90px 20px;
 }
 
 .tag {
   display: inline-block;
-  border: 1px solid #b8b8b8;
+  border: 1px solid #aaa;
   border-radius: 30px;
   padding: 8px 20px;
   color: #666;
@@ -70,6 +73,154 @@ button {
   line-height: 1.6;
 }
 
-.generate-btn:hover {
-  background: #333;
+.sample-images {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 45px 0 10px;
+}
+
+.sample-images img {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s;
+}
+
+.sample-images img:hover {
+  transform: scale(1.1);
+}
+
+small {
+  color: #666;
+}
+
+.steps-section,
+.description,
+.testimonials,
+.bottom-section {
+  text-align: center;
+  padding: 70px 8%;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+section p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.steps {
+  max-width: 750px;
+  margin: 35px auto;
+}
+
+.step-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  padding: 22px;
+  margin: 15px 0;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px #00000008;
+}
+
+.step-icon {
+  font-size: 28px;
+  background: #e8f0ff;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.description-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+  max-width: 1000px;
+  margin: 40px auto;
+  text-align: left;
+}
+
+.description-content img {
+  width: 350px;
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+.description-content p {
+  margin-top: 20px;
+}
+
+.testimonial-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.testimonial-card {
+  width: 280px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 5px 15px #00000010;
+}
+
+.avatar {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.stars {
+  color: orange;
+  margin: 15px 0;
+}
+
+.bottom-section button {
+  margin-top: 20px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 25px 8%;
+  border-top: 1px solid #ddd;
+}
+
+footer p {
+  color: #777;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .description-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar {
+    padding: 20px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
 }
